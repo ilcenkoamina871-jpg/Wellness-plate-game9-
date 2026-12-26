@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тарелка здоровья — Wellness Hub</title>
+<style>
+:root{--sage:#718b70;--ink:#405348;--cream:#faf8f1}*{box-sizing:border-box}
+body{margin:0;padding:18px;background:linear-gradient(145deg,#f6f7f0,#edf1e9);font-family:Arial,sans-serif;color:var(--ink)}
+.game{max-width:820px;margin:auto;background:#ffffffed;border:1px solid #e4e9df;border-radius:25px;padding:clamp(16px,4vw,32px);box-shadow:0 12px 35px #50634c18}
+header{text-align:center}.eyebrow{letter-spacing:2px;text-transform:uppercase;font-size:11px;color:var(--sage);font-weight:bold}
+h1{font-size:clamp(27px,5vw,38px);margin:9px 0;color:#526b59}.subtitle{max-width:600px;margin:auto;color:#718078;line-height:1.5}
+.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center;margin-top:24px}
+.plate{width:min(70vw,300px);height:min(70vw,300px);margin:10px auto;border:10px solid white;border-radius:50%;box-shadow:0 5px 22px #526b5922;position:relative;background:conic-gradient(from -90deg,#c7d9bb 0 50%,#e8cda8 50% 75%,#d9b8a9 75% 100%)}
+.sector{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:bold;line-height:1.3;padding:10px}.plants{inset:0 50% 0 0}.protein{inset:50% 0 0 50%}.grains{inset:0 0 50% 50%}
+.note{font-size:12px;color:#718078;line-height:1.45;text-align:center}.panel h2{font-size:19px;margin:0 0 8px}.hint{font-size:14px;color:#718078;line-height:1.45}
+.foods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.food{border:1px solid #e2e9de;background:#fbfcf8;border-radius:14px;padding:9px 4px;min-height:88px;color:var(--ink);cursor:pointer}
+.food.selected{background:#e7eee2;border:2px solid var(--sage);padding:8px 3px}.food:disabled{opacity:.4}.emoji{display:block;font-size:28px;margin-bottom:5px}.name{font-size:12px;font-weight:bold;line-height:1.2}
+.categories{display:grid;gap:8px;margin-top:12px}.category{border:0;border-radius:12px;padding:12px;text-align:left;background:#edf2e9;color:var(--ink);font-weight:bold;cursor:pointer}.category span{float:right;color:#718078;font-size:12px;font-weight:normal}
+.status{background:#f7f8f2;border:1px solid #e8ede3;border-radius:13px;padding:13px;margin-top:17px;min-height:48px;font-size:14px;line-height:1.45}
+.stats{display:flex;gap:10px;margin-top:12px}.stat{flex:1;background:#f8f7f1;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:21px;color:#607b60}.stat small{font-size:11px;color:#718078}
+.water{margin-top:14px;background:#edf4f4;border-radius:12px;padding:12px;text-align:center;font-size:14px}.restart{display:block;margin:18px auto 0;border:0;border-radius:20px;background:var(--sage);color:white;padding:12px 22px;font-weight:bold;cursor:pointer}
+@media(max-width:620px){body{padding:9px}.game{padding:17px 13px}.layout{grid-template-columns:1fr;gap:18px}.plate{width:255px;height:255px}}
+</style></head><body><main class="game">
+<header><div class="eyebrow">Wellness Hub · интерактивная игра</div><h1>🥗 Тарелка здоровья</h1>
+<p class="subtitle">Собери сбалансированную тарелку: выбери продукт и определи, к какой группе он относится.</p></header>
+<section class="layout"><div><div class="plate"><div class="sector plants">½<br>Овощи<br>и фрукты</div><div class="sector protein">¼<br>Белковые<br>продукты</div><div class="sector grains">¼<br>Цельные<br>злаки</div></div><p class="note">💧 Вода — хороший напиток на каждый день.</p></div>
+<div class="panel"><h2>1. Выбери продукт</h2><p class="hint">Нажми на карточку, затем выбери подходящую секцию тарелки.</p><div class="foods" id="foods"></div>
+<h2 style="margin-top:18px">2. Куда его положить?</h2><div class="categories">
+<button class="category" data-cat="plants">🥦 Овощи и фрукты <span>½ тарелки</span></button>
+<button class="category" data-cat="protein">🍳 Белковые продукты <span>¼ тарелки</span></button>
+<button class="category" data-cat="grains">🌾 Цельнозерновые <span>¼ тарелки</span></button></div></div></section>
+<div class="status" id="status" role="status">Выбери первый продукт, чтобы начать игру 🌿</div>
+<div class="stats"><div class="stat"><b id="score">0</b><small>баллов из 90</small></div><div class="stat"><b id="progress">0/9</b><small>продуктов распределено</small></div></div>
+<div class="water">💧 Не забывай о воде — она важная часть повседневного рациона.</div><div id="result"></div><button class="restart" id="restart">↻ Начать заново</button>
+<p class="note">Модель тарелки — наглядный ориентир, а не строгая норма для каждого человека.</p></main>
+<script>
+(()=>{const products=[
+{name:"Брокколи",emoji:"🥦",group:"plants"},{name:"Яблоко",emoji:"🍎",group:"plants"},{name:"Морковь",emoji:"🥕",group:"plants"},
+{name:"Курица",emoji:"🍗",group:"protein"},{name:"Яйцо",emoji:"🥚",group:"protein"},{name:"Чечевица",emoji:"🫘",group:"protein"},
+{name:"Гречка",emoji:"🍚",group:"grains"},{name:"Овсянка",emoji:"🥣",group:"grains"},{name:"Цельнозерновой хлеб",emoji:"🍞",group:"grains"}];
+let selected=null,done=new Set(),score=0;const box=document.getElementById("foods"),status=document.getElementById("status"),result=document.getElementById("result");
+function draw(){box.innerHTML="";products.forEach((p,i)=>{const b=document.createElement("button");b.className="food"+(selected===i?" selected":"");b.disabled=done.has(i);b.innerHTML='<span class="emoji">'+p.emoji+'</span><span class="name">'+p.name+'</span>';b.onclick=()=>{selected=i;status.textContent="Выбран продукт: "+p.name+". Теперь выбери его группу.";draw()};box.appendChild(b)})}
+document.querySelectorAll(".category").forEach(b=>b.onclick=()=>{if(selected===null){status.textContent="Сначала выбери продукт.";return}const p=products[selected];if(p.group===b.dataset.cat){done.add(selected);score+=10;status.textContent="Верно! "+p.emoji+" "+p.name+" относится к этой группе. +10 баллов 🌱";selected=null;document.getElementById("score").textContent=score;document.getElementById("progress").textContent=done.size+"/9";draw();if(done.size===9){status.textContent="Игра завершена! Отличная работа 🎉";result.innerHTML="<h2>Ты набрал(а) 90 баллов из 90!</h2><p>Ты правильно распределил(а) все продукты.</p>"}}else status.textContent="Пока неверно. Попробуй ещё раз — подумай, к какой группе относится продукт."});
+document.getElementById("restart").onclick=()=>{selected=null;done=new Set();score=0;document.getElementById("score").textContent="0";document.getElementById("progress").textContent="0/9";result.innerHTML="";status.textContent="Выбери первый продукт, чтобы начать игру 🌿";draw()};draw()})();
+</script></body></html>
